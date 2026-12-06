@@ -210,7 +210,7 @@
   "downloadableGuides": {
     "heading": "Featured Guides",
     "items": [
-      { "title": "Retirement Readiness Checklist", "pdfUrl": "/documents/privacy-notice.pdf" },
+      { "title": "Retirement Readiness Checklist", "pdfUrl": "https://ealafgyzpvgphdkhtqkv.supabase.co/storage/v1/object/public/media/uploads/1775532575466-r4uw5j0y0p.pdf" },
       { "title": "Budgeting & Cash Flow Guide", "pdfUrl": "/documents/privacy-notice.pdf" },
       { "title": "Small Business Financial Planning Guide", "pdfUrl": "/documents/privacy-notice.pdf" },
       { "title": "College Funding Planning Guide", "pdfUrl": "/documents/privacy-notice.pdf" },

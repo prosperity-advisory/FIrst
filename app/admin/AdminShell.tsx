@@ -9,6 +9,7 @@ import type { User } from "@supabase/supabase-js";
 const NAV_ITEMS = [
   { href: "/admin", label: "Dashboard", icon: "grid" },
   { href: "/admin/pages", label: "Pages", icon: "file" },
+  { href: "/admin/articles", label: "Articles", icon: "file" },
   { href: "/admin/settings", label: "Site Settings", icon: "settings" },
   { href: "/admin/media", label: "Media Library", icon: "image" },
 ];

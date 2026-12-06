@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
+import { getPublishedArticles } from "@/lib/articles";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://prosperityadvisory.net";
 
   const pages = [
@@ -33,10 +36,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/disclosures", priority: 0.4, changeFrequency: "yearly" as const },
   ];
 
-  return pages.map((page) => ({
+  const staticEntries = pages.map((page) => ({
     url: `${baseUrl}${page.path}`,
     lastModified: new Date(),
     changeFrequency: page.changeFrequency,
     priority: page.priority,
   }));
+  const articleEntries = (await getPublishedArticles()).map((article) => ({
+    url: `${baseUrl}/resources/${article.slug}`,
+    lastModified: article.published_content.updated_at || article.published_at,
+    changeFrequency: "monthly" as const,
+    priority: 0.65,
+  }));
+  return [...staticEntries, ...articleEntries];
 }

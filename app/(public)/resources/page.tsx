@@ -5,6 +5,8 @@ import { FadeUp } from "@/components/ui/FadeUp";
 import { SectionImage, ImageBlockSection } from "@/components/ui/SectionImage";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { getResourcesContent } from "@/lib/content";
+import { getPublishedArticles } from "@/lib/articles";
+import { ArticleCards } from "@/components/articles/ArticleCard";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getResourcesContent();
@@ -42,6 +44,7 @@ interface ResourceTopic {
 
 export default async function ResourcesPage() {
   const content = await getResourcesContent();
+  const articles = await getPublishedArticles();
   return (
     <main>
       <BreadcrumbJsonLd items={[{ name: 'Resources & Learning Center', path: '/resources' }]} />
@@ -301,6 +304,8 @@ export default async function ResourcesPage() {
               <h2 className="section-headline">{content.resourceLibrary.heading}</h2>
             </div>
           </FadeUp>
+
+          <ArticleCards articles={articles} />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {content.resourceLibrary.topics.map((topic: ResourceTopic, i: number) => (

@@ -14,8 +14,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const copy = await getAffordablePlanningPageContent();
   if (!copy) notFound();
+  const pageTitle = "Flat-Fee Financial Planning | Prosperity Planning & Advisory";
   return {
-    title: { absolute: "Affordable Comprehensive Financial Planning | Prosperity Planning & Advisory" },
+    title: { absolute: pageTitle },
     description: copy.meta.description,
     keywords: [
       "comprehensive financial planning",
@@ -30,13 +31,13 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: "https://prosperityadvisory.net/affordable-planning" },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
     openGraph: {
-      title: "Affordable Comprehensive Financial Planning | Prosperity Planning & Advisory",
-      description: "Explore $600 household and $1,000 business-owner financial planning. Clear written scope, adviser-reviewed recommendations, and practical next steps.",
+      title: pageTitle,
+      description: copy.meta.description,
       url: "https://prosperityadvisory.net/affordable-planning",
     },
     twitter: {
-      title: "Affordable Comprehensive Financial Planning | Prosperity Planning & Advisory",
-      description: "Explore $600 household and $1,000 business-owner financial planning. Clear written scope, adviser-reviewed recommendations, and practical next steps.",
+      title: pageTitle,
+      description: copy.meta.description,
     },
   };
 }

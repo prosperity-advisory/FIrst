@@ -114,7 +114,9 @@ export function ServicesGrid({
                     href={category.href}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold transition-colors duration-300 hover:text-gold-light mt-auto"
                   >
-                    Learn More
+                    {category.href.endsWith("/affordable-planning")
+                      ? "Explore Financial Planning Packages"
+                      : "Learn More"}
                     <ArrowIcon />
                   </Link>
 

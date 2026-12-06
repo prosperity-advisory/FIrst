@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const copy = await getAffordablePlanningPageContent();
   if (!copy) notFound();
-  const pageTitle = "Flat-Fee Financial Planning | Prosperity Planning & Advisory";
+  const pageTitle = `${copy.meta.title} | Prosperity Planning & Advisory`;
   return {
     title: { absolute: pageTitle },
     description: copy.meta.description,

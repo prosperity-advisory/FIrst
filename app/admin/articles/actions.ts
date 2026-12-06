@@ -66,6 +66,8 @@ export async function getArticleForAdmin(id: string) {
 
 export async function saveArticleDraft(input: ArticleDraftInput): Promise<{ id: string; slug: string }> {
   validateDraft(input);
+  const featuredImageUrl = String(input.featured_image_url ?? "").trim();
+  const featuredImageAlt = String(input.featured_image_alt ?? "").trim();
   const supabase = await requireProsperityPressAdmin();
   if (input.id) {
     const { data: existing, error: readError } = await supabase.from("articles").select("id, slug, published_at, is_published").eq("id", input.id).single();
@@ -75,7 +77,7 @@ export async function saveArticleDraft(input: ArticleDraftInput): Promise<{ id: 
       slug: input.slug, title: input.title.trim(), summary: input.summary.trim(), body_md: input.body_md,
       seo_title: input.seo_title.trim(), seo_description: input.seo_description.trim(), author: input.author.trim(),
       reviewer: input.reviewer.trim(), reviewed_at: input.reviewed_at,
-      featured_image_url: input.featured_image_url.trim() || null, featured_image_alt: input.featured_image_alt.trim() || null,
+      featured_image_url: featuredImageUrl || null, featured_image_alt: featuredImageAlt || null,
       updated_at: new Date().toISOString(),
     }).eq("id", input.id).select("id, slug").single();
     if (error || !data) throw new Error(error?.message || "Unable to save article draft.");
@@ -86,7 +88,7 @@ export async function saveArticleDraft(input: ArticleDraftInput): Promise<{ id: 
     slug: input.slug, title: input.title.trim(), summary: input.summary.trim(), body_md: input.body_md,
     seo_title: input.seo_title.trim(), seo_description: input.seo_description.trim(), author: input.author.trim(),
     reviewer: input.reviewer.trim(), reviewed_at: input.reviewed_at,
-    featured_image_url: input.featured_image_url.trim() || null, featured_image_alt: input.featured_image_alt.trim() || null,
+    featured_image_url: featuredImageUrl || null, featured_image_alt: featuredImageAlt || null,
     is_published: false,
   }).select("id, slug").single();
   if (error || !data) throw new Error(error?.message || "Unable to create article draft.");

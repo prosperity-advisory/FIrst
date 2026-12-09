@@ -1,29 +1,23 @@
 "use client";
 
 import React from "react";
-import { parseArticleMarkdown, safeArticleHref } from "@/lib/article-markdown";
+import { parseArticleInline, parseArticleMarkdown } from "@/lib/article-markdown";
 
 function inline(text: string, keyPrefix: string): React.ReactNode[] {
-  const nodes: React.ReactNode[] = [];
-  const token = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
-  let last = 0;
-  let match: RegExpExecArray | null;
-  let index = 0;
-  while ((match = token.exec(text))) {
-    if (match.index > last) nodes.push(text.slice(last, match.index));
-    const key = `${keyPrefix}-${index++}`;
-    if (match[1] !== undefined) {
-      const href = safeArticleHref(match[2]);
-      nodes.push(href ? <a key={key} href={href} className="text-gold underline underline-offset-4 hover:text-gold-light">{match[1]}</a> : match[1]);
-    } else if (match[3] !== undefined) {
-      nodes.push(<strong key={key}>{match[3]}</strong>);
-    } else {
-      nodes.push(<em key={key}>{match[4]}</em>);
+  return parseArticleInline(text).map((node, index) => {
+    const key = `${keyPrefix}-${index}`;
+    if (node.type === "text") return node.text;
+    if (node.type === "image") {
+      return <img key={key} src={node.src} alt={node.alt} className="article-inline-image" loading="lazy" decoding="async" />;
     }
-    last = token.lastIndex;
-  }
-  if (last < text.length) nodes.push(text.slice(last));
-  return nodes;
+    if (node.type === "link") {
+      return node.href
+        ? <a key={key} href={node.href} className="text-gold underline underline-offset-4 hover:text-gold-light">{node.text}</a>
+        : node.text;
+    }
+    if (node.type === "strong") return <strong key={key}>{node.text}</strong>;
+    return <em key={key}>{node.text}</em>;
+  });
 }
 
 export function ArticleMarkdown({ markdown, articleTitle }: { markdown: string; articleTitle: string }) {

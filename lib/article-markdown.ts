@@ -4,6 +4,13 @@ export type MarkdownBlock =
   | { type: "list"; ordered: boolean; items: string[] }
   | { type: "table"; rows: string[][] };
 
+export type MarkdownInline =
+  | { type: "text"; text: string }
+  | { type: "image"; alt: string; src: string }
+  | { type: "link"; text: string; href: string | null }
+  | { type: "strong"; text: string }
+  | { type: "emphasis"; text: string };
+
 export function safeArticleHref(href: string): string | null {
   const value = href.trim();
   if (value.startsWith("/") && !value.startsWith("//")) return value;
@@ -13,6 +20,35 @@ export function safeArticleHref(href: string): string | null {
   } catch {
     return null;
   }
+}
+
+export function parseArticleInline(text: string): MarkdownInline[] {
+  const nodes: MarkdownInline[] = [];
+  const token = /!\[([^\]]*)\]\(([^)]+)\)|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+  let last = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = token.exec(text))) {
+    if (match.index > last) nodes.push({ type: "text", text: text.slice(last, match.index) });
+
+    if (match[1] !== undefined) {
+      const src = safeArticleHref(match[2]);
+      nodes.push(src
+        ? { type: "image", alt: match[1], src }
+        : { type: "text", text: match[0] });
+    } else if (match[3] !== undefined) {
+      nodes.push({ type: "link", text: match[3], href: safeArticleHref(match[4]) });
+    } else if (match[5] !== undefined) {
+      nodes.push({ type: "strong", text: match[5] });
+    } else {
+      nodes.push({ type: "emphasis", text: match[6] });
+    }
+
+    last = token.lastIndex;
+  }
+
+  if (last < text.length) nodes.push({ type: "text", text: text.slice(last) });
+  return nodes;
 }
 
 export function parseArticleMarkdown(markdown: string): MarkdownBlock[] {

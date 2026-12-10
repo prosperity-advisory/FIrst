@@ -6,7 +6,9 @@ import { SectionImage, ImageBlockSection } from "@/components/ui/SectionImage";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { getResourcesContent } from "@/lib/content";
 import { getPublishedArticles } from "@/lib/articles";
-import { ArticleCards } from "@/components/articles/ArticleCard";
+import { toLibraryArticles } from "@/lib/article-library";
+import { LearningCenterArticles } from "@/components/resources/LearningCenterArticles";
+import { ResourceJumpLinks } from "@/components/resources/ResourceJumpLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getResourcesContent();
@@ -44,7 +46,13 @@ interface ResourceTopic {
 
 export default async function ResourcesPage() {
   const content = await getResourcesContent();
-  const articles = await getPublishedArticles();
+  const articles = toLibraryArticles(await getPublishedArticles());
+  const jumpLinks = [
+    { href: "#articles", label: "Articles" },
+    ...(content.calculators ? [{ href: "#tools-calculators", label: "Tools & Calculators" }] : []),
+    ...(content.downloadableGuides ? [{ href: "#guides", label: "Guides" }] : []),
+    ...(content.videos ? [{ href: "#videos", label: "Videos" }] : []),
+  ];
   return (
     <main>
       <BreadcrumbJsonLd items={[{ name: 'Resources & Learning Center', path: '/resources' }]} />
@@ -56,6 +64,8 @@ export default async function ResourcesPage() {
           backgroundImage={content.hero.backgroundImage ?? "/images/services google.jpg"}
         />
       )}
+
+      <ResourceJumpLinks links={jumpLinks} />
 
       {/* Hero extended body */}
       {content.hero && (
@@ -82,6 +92,14 @@ export default async function ResourcesPage() {
         </div>
       </section>
       )}
+
+      {/* Articles: What's New + Article Library */}
+      <section id="articles" aria-labelledby="articles-heading" className="scroll-mt-24 bg-cream border-b border-border py-14 xs:py-16 sm:py-[72px] md:py-20 px-4 sm:px-6">
+        <div className="mx-auto max-w-[1000px]">
+          <h2 id="articles-heading" className="sr-only">Articles</h2>
+          <LearningCenterArticles articles={articles} />
+        </div>
+      </section>
 
       {/* Start Here */}
       {content.startHere && (
@@ -153,7 +171,7 @@ export default async function ResourcesPage() {
 
       {/* Featured Financial Calculators & Planning Tools */}
       {content.calculators && (
-      <section className="bg-cream py-14 xs:py-16 sm:py-[72px] md:py-20 lg:py-[100px] xl:py-[120px] px-4 sm:px-6">
+      <section id="tools-calculators" className="scroll-mt-24 bg-cream py-14 xs:py-16 sm:py-[72px] md:py-20 lg:py-[100px] xl:py-[120px] px-4 sm:px-6">
         <div className="mx-auto max-w-[1000px]">
           <SectionImage image={(content as any).calculatorsImage}>
           <FadeUp>
@@ -305,8 +323,6 @@ export default async function ResourcesPage() {
             </div>
           </FadeUp>
 
-          <ArticleCards articles={articles} />
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {content.resourceLibrary.topics.map((topic: ResourceTopic, i: number) => (
               <FadeUp key={topic.title} delay={Math.min((i % 3) + 1, 3) as 1 | 2 | 3}>
@@ -328,7 +344,7 @@ export default async function ResourcesPage() {
 
       {/* Featured Guides */}
       {content.downloadableGuides && (
-      <section className="bg-white py-14 xs:py-16 sm:py-[72px] md:py-20 lg:py-[100px] xl:py-[120px] px-4 sm:px-6">
+      <section id="guides" className="scroll-mt-24 bg-white py-14 xs:py-16 sm:py-[72px] md:py-20 lg:py-[100px] xl:py-[120px] px-4 sm:px-6">
         <div className="mx-auto max-w-[800px]">
           <SectionImage image={(content.downloadableGuides as any).sectionImage}>
           <FadeUp>
@@ -384,7 +400,7 @@ export default async function ResourcesPage() {
 
       {/* Short Educational Videos */}
       {content.videos && (
-      <section className="bg-cream py-14 xs:py-16 sm:py-[72px] md:py-20 lg:py-[100px] xl:py-[120px] px-4 sm:px-6">
+      <section id="videos" className="scroll-mt-24 bg-cream py-14 xs:py-16 sm:py-[72px] md:py-20 lg:py-[100px] xl:py-[120px] px-4 sm:px-6">
         <div className="mx-auto max-w-[800px]">
           <SectionImage image={(content.videos as any).sectionImage}>
           <FadeUp>

@@ -1,10 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 
-// Preserve legacy public links and query parameters with a direct permanent redirect.
+// A relative Location preserves the public hostname and query string.
 export function GET(request: NextRequest) {
-  const destination = request.nextUrl.clone();
-  destination.pathname = "/prosperity-plan";
-  return NextResponse.redirect(destination, 301);
+  return new Response(null, {
+    status: 301,
+    headers: { Location: "/prosperity-plan" + request.nextUrl.search },
+  });
 }
 
 export const HEAD = GET;

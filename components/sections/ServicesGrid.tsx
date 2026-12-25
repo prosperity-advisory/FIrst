@@ -64,6 +64,9 @@ export function ServicesGrid({
           {categories.map((category, i) => {
             const delayGroup = ((i % 2) + 1) as 1 | 2;
             const hasChfcCredential = category.title === "Comprehensive Financial Planning";
+            const href = category.href.endsWith("/affordable-planning")
+              ? category.href.replace(/\/affordable-planning$/, "/prosperity-plan")
+              : category.href;
             return (
               <FadeUp key={category.title} delay={delayGroup} className="group">
                 <div className="bg-white p-6 sm:p-7 lg:p-9 rounded-lg border border-border border-t-[3px] border-t-transparent transition-all duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_16px_48px_rgba(20,57,43,0.1)] hover:border-t-gold h-full flex flex-col">
@@ -111,11 +114,11 @@ export function ServicesGrid({
                   </div>
 
                   <Link
-                    href={category.href}
+                    href={href}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold transition-colors duration-300 hover:text-gold-light mt-auto"
                   >
-                    {category.href.endsWith("/affordable-planning")
-                      ? "Explore Financial Planning Packages"
+                    {href.endsWith("/prosperity-plan")
+                      ? "Explore the Prosperity Plan"
                       : "Learn More"}
                     <ArrowIcon />
                   </Link>

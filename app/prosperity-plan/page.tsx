@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const copy = await getAffordablePlanningPageContent();
   if (!copy) notFound();
-  const pageTitle = `${copy.meta.title} | Prosperity Planning & Advisory`;
+  const pageTitle = `The Prosperity Plan: ${copy.meta.title} | Prosperity Planning & Advisory`;
   return {
     title: { absolute: pageTitle },
     description: copy.meta.description,
@@ -28,12 +28,12 @@ export async function generateMetadata(): Promise<Metadata> {
       "financial planning Woodland Hills CA",
       "Prosperity Planning Advisory",
     ],
-    alternates: { canonical: "https://prosperityadvisory.net/affordable-planning" },
+    alternates: { canonical: "https://prosperityadvisory.net/prosperity-plan" },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
     openGraph: {
       title: pageTitle,
       description: copy.meta.description,
-      url: "https://prosperityadvisory.net/affordable-planning",
+      url: "https://prosperityadvisory.net/prosperity-plan",
     },
     twitter: {
       title: pageTitle,

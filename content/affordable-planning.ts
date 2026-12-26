@@ -185,7 +185,7 @@ export const affordablePlanningContent = {
       ],
     },
     disclosure:
-      "The Rivera household examples are fictional and for educational purposes only. Actual planning illustrations and budget workbooks depend on your circumstances, available information, and the agreed scope of services; clients may receive different materials.",
+      "The Holland family plan excerpts and separate Rivera and Mitchell household illustrations are fictional and for educational purposes only. Actual planning illustrations and budget workbooks depend on your circumstances, available information, and the agreed scope of services; clients may receive different materials.",
   },
   faqs: {
     title: "Frequently Asked Questions",

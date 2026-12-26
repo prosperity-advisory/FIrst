@@ -7,6 +7,7 @@ import { ChatWidget } from "@/components/ui/ChatWidget";
 import { CalendlyButton } from "@/components/ui/CalendlyButton";
 import { IllustrationPreview } from "@/components/affordable-planning/IllustrationPreview";
 import { getAffordablePlanningPageContent } from "@/lib/affordable-planning-content";
+import { getSiteSettings } from "@/lib/content-db";
 
 // Resolve the CMS publication gate per request, not at build time.
 export const dynamic = "force-dynamic";
@@ -53,10 +54,11 @@ function BookingButton({ children, className = "", url }: { children: React.Reac
 export default async function AffordablePlanningPage() {
   const copy = await getAffordablePlanningPageContent();
   if (!copy) notFound();
+  const settings = await getSiteSettings();
 
   return (
     <>
-      <Header ctaText="Schedule Clarity Session" ctaMobileText="Schedule Clarity Session" />
+      <Header navItems={settings?.header?.navItems} ctaText="Schedule Clarity Session" ctaMobileText="Schedule Clarity Session" />
       <main className="bg-white text-[#202720]">
         <section id="hero" className="relative overflow-hidden bg-[radial-gradient(ellipse_at_78%_38%,rgba(201,168,76,.14),transparent_34%),radial-gradient(ellipse_at_8%_94%,rgba(31,93,67,.5),transparent_42%),linear-gradient(135deg,#0b2a1e_0%,#0f3d2e_52%,#14392b_100%)] px-4 pb-16 pt-24 text-white sm:px-6 sm:pb-20 sm:pt-28 md:pb-24 md:pt-32 lg:pt-36">
           <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">

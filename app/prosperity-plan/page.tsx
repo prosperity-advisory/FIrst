@@ -157,6 +157,11 @@ export default async function AffordablePlanningPage() {
             <div className="mt-6 rounded-xl border-l-4 border-[#F4C050] bg-[#f7f8f5] px-5 py-5 sm:px-7">
               <h3 className="font-serif text-xl font-semibold text-[#0F3D2E]">{copy.packages.scopeTitle}</h3>
               <p className="mt-2 text-sm leading-6 text-[#536057]">{copy.packages.scopeText}</p>
+              {copy.packages.scopeText.includes("Kitces Research") && (
+                <a href="https://www.kitces.com/wp-content/uploads/2025/01/The-Kitces-Report-How-Financial-Planners-Actually-Do-Financial-Planning-Vol-2-2024.pdf" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-medium text-[#0F3D2E] underline underline-offset-2">
+                  Read the Kitces report (Figure 6.29, p. 115)
+                </a>
+              )}
             </div>
             <div className="mt-5 rounded-xl border border-[#dce3dc] bg-white px-5 py-6 text-center sm:px-7">
               <h3 className="font-serif text-xl font-semibold text-[#0F3D2E]">Not Sure Which Plan Fits Your Needs?</h3>

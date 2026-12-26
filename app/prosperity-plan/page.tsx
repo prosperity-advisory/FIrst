@@ -7,6 +7,7 @@ import { ChatWidget } from "@/components/ui/ChatWidget";
 import { CalendlyButton } from "@/components/ui/CalendlyButton";
 import { IllustrationPreview } from "@/components/affordable-planning/IllustrationPreview";
 import { getAffordablePlanningPageContent } from "@/lib/affordable-planning-content";
+import { getSiteSettings } from "@/lib/content-db";
 
 // Resolve the CMS publication gate per request, not at build time.
 export const dynamic = "force-dynamic";
@@ -53,10 +54,11 @@ function BookingButton({ children, className = "", url }: { children: React.Reac
 export default async function AffordablePlanningPage() {
   const copy = await getAffordablePlanningPageContent();
   if (!copy) notFound();
+  const settings = await getSiteSettings();
 
   return (
     <>
-      <Header ctaText="Schedule Clarity Session" ctaMobileText="Schedule Clarity Session" />
+      <Header navItems={settings?.header?.navItems} ctaText="Schedule Clarity Session" ctaMobileText="Schedule Clarity Session" />
       <main className="bg-white text-[#202720]">
         <section id="hero" className="relative overflow-hidden bg-[radial-gradient(ellipse_at_78%_38%,rgba(201,168,76,.14),transparent_34%),radial-gradient(ellipse_at_8%_94%,rgba(31,93,67,.5),transparent_42%),linear-gradient(135deg,#0b2a1e_0%,#0f3d2e_52%,#14392b_100%)] px-4 pb-16 pt-24 text-white sm:px-6 sm:pb-20 sm:pt-28 md:pb-24 md:pt-32 lg:pt-36">
           <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
@@ -157,6 +159,11 @@ export default async function AffordablePlanningPage() {
             <div className="mt-6 rounded-xl border-l-4 border-[#F4C050] bg-[#f7f8f5] px-5 py-5 sm:px-7">
               <h3 className="font-serif text-xl font-semibold text-[#0F3D2E]">{copy.packages.scopeTitle}</h3>
               <p className="mt-2 text-sm leading-6 text-[#536057]">{copy.packages.scopeText}</p>
+              {copy.packages.scopeText.includes("Kitces Research") && (
+                <a href="https://www.kitces.com/wp-content/uploads/2025/01/The-Kitces-Report-How-Financial-Planners-Actually-Do-Financial-Planning-Vol-2-2024.pdf" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-medium text-[#0F3D2E] underline underline-offset-2">
+                  Read the Kitces report (Figure 6.29, p. 115)
+                </a>
+              )}
             </div>
             <div className="mt-5 rounded-xl border border-[#dce3dc] bg-white px-5 py-6 text-center sm:px-7">
               <h3 className="font-serif text-xl font-semibold text-[#0F3D2E]">Not Sure Which Plan Fits Your Needs?</h3>

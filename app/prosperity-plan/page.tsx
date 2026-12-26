@@ -73,7 +73,7 @@ export default async function AffordablePlanningPage() {
               <div className="mb-4">
                 <BookingButton url={copy.hero.ctaHref} className="w-full max-w-[18rem] sm:w-auto sm:max-w-none">{copy.hero.cta}</BookingButton>
               </div>
-              <p className="mb-5 mt-0 max-w-[520px] text-[12px] font-light italic leading-relaxed text-white/60 md:text-[13px]">{copy.hero.reassurance}</p>
+              <p className="mb-5 mt-0 max-w-[520px] text-sm font-medium leading-relaxed text-white/90 md:text-base">{copy.hero.reassurance}</p>
               <a href="#packages" className="inline-flex min-h-10 items-center text-sm font-medium text-[#F4C050] underline decoration-[#F4C050]/50 underline-offset-4 hover:decoration-[#F4C050]">
                 Explore the planning options <span className="ml-2" aria-hidden="true">↓</span>
               </a>

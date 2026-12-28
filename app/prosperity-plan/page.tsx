@@ -108,6 +108,29 @@ export default async function AffordablePlanningPage() {
           </div>
         </section>
 
+        <section id="planning-method" aria-labelledby="planning-method-title" className="border-t border-[#e5e9e5] px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-[1120px]">
+            <div className="mb-8 max-w-3xl">
+              <h2 id="planning-method-title" className="font-serif text-3xl font-semibold leading-tight text-[#0F3D2E] sm:text-4xl">How we build your Prosperity Plan™</h2>
+              <p className="mt-4 text-base leading-7 text-[#46534b] sm:text-lg">Where do you stand today? Where do you want to go? What matters most to you? These questions guide our Prosperity Analytical Planning System, the adviser-led process we use to build your plan.</p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              <div className="rounded-xl border border-[#dce3dc] bg-[#f7f8f5] p-6">
+                <h3 className="font-serif text-xl font-semibold text-[#0F3D2E]">Check the starting numbers</h3>
+                <p className="mt-3 text-base leading-7 text-[#46534b]">We review income, spending, debts and reserves to see what’s available for your goals and what’s already committed.</p>
+              </div>
+              <div className="rounded-xl border border-[#dce3dc] bg-[#f7f8f5] p-6">
+                <h3 className="font-serif text-xl font-semibold text-[#0F3D2E]">Compare the choices that matter</h3>
+                <p className="mt-3 text-base leading-7 text-[#46534b]">We look for gaps, review what you already have and compare relevant alternatives. For example, we might look at how a later retirement date or different spending level would change what you need to save.</p>
+              </div>
+              <div className="rounded-xl border border-[#dce3dc] bg-[#f7f8f5] p-6">
+                <h3 className="font-serif text-xl font-semibold text-[#0F3D2E]">Review the recommendations</h3>
+                <p className="mt-3 text-base leading-7 text-[#46534b]">Your adviser checks the findings, explains the trade-offs and helps you see what to do first and what to confirm before acting. You decide which steps to take.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="coverage" className="bg-[#f3f6f2] px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-[1120px]">
             <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">

@@ -220,6 +220,15 @@ export default async function ProcessPage() {
                   ))}
                 </FadeUp>
 
+                {step.number === 3 && (
+                  <FadeUp>
+                    <h3 className="mb-3 font-serif text-xl font-semibold text-navy">The analysis behind your Prosperity Plan™</h3>
+                    <p className="mb-5 text-[15px] leading-[1.8] text-slate sm:text-base md:mb-6 md:text-[17px]">
+                      Our Prosperity Analytical Planning System connects the financial details gathered in Discovery to the choices considered in Design. We check the numbers and assumptions that could change the answer. Where it would help, we use financial modeling to compare options and look more closely at issues such as a business transition or an insurance decision. Your adviser reviews the findings and explains the trade-offs when you discuss your recommendations.
+                    </p>
+                  </FadeUp>
+                )}
+
                 {step.listHeading && step.items && step.items.length > 0 && (
                   <FadeUp delay={1}>
                     <p className="text-[15px] sm:text-base md:text-[17px] font-medium text-navy mb-4">

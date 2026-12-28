@@ -118,7 +118,7 @@ export function ServicesGrid({
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold transition-colors duration-300 hover:text-gold-light mt-auto"
                   >
                     {href.endsWith("/prosperity-plan")
-                      ? "Explore the Prosperity Plan"
+                      ? "Explore the Prosperity Plan™"
                       : "Learn More"}
                     <ArrowIcon />
                   </Link>

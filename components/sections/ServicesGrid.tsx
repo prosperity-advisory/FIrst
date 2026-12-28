@@ -67,6 +67,12 @@ export function ServicesGrid({
             const href = category.href.endsWith("/affordable-planning")
               ? category.href.replace(/\/affordable-planning$/, "/prosperity-plan")
               : category.href;
+            const isProsperityPlan = href.endsWith("/prosperity-plan");
+            const note = category.note && (
+              <p className={`text-[12px] lg:text-[13px] italic leading-relaxed pt-4 border-t border-border ${isProsperityPlan ? "text-slate mb-4" : "text-slate-light mt-4"}`}>
+                {category.note}
+              </p>
+            );
             return (
               <FadeUp key={category.title} delay={delayGroup} className="group">
                 <div className="bg-white p-6 sm:p-7 lg:p-9 rounded-lg border border-border border-t-[3px] border-t-transparent transition-all duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_16px_48px_rgba(20,57,43,0.1)] hover:border-t-gold h-full flex flex-col">
@@ -105,7 +111,7 @@ export function ServicesGrid({
                           <span className="text-[14px] lg:text-[15px] font-semibold text-navy">
                             {item.title}
                           </span>
-                          <p className="text-[13px] lg:text-sm text-slate-light leading-relaxed mt-0.5">
+                          <p className={`text-[13px] lg:text-sm leading-relaxed mt-0.5 ${isProsperityPlan ? "text-slate" : "text-slate-light"}`}>
                             {item.description}
                           </p>
                         </div>
@@ -113,21 +119,18 @@ export function ServicesGrid({
                     ))}
                   </div>
 
+                  {isProsperityPlan && note}
                   <Link
                     href={href}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold transition-colors duration-300 hover:text-gold-light mt-auto"
+                    className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors duration-300 mt-auto ${isProsperityPlan ? "text-navy hover:text-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy focus-visible:outline-offset-2" : "text-gold hover:text-gold-light"}`}
                   >
-                    {href.endsWith("/prosperity-plan")
+                    {isProsperityPlan
                       ? "Explore the Prosperity Plan™"
                       : "Learn More"}
                     <ArrowIcon />
                   </Link>
 
-                  {category.note && (
-                    <p className="text-[12px] lg:text-[13px] text-slate-light italic leading-relaxed mt-4 pt-4 border-t border-border">
-                      {category.note}
-                    </p>
-                  )}
+                  {!isProsperityPlan && note}
                 </div>
               </FadeUp>
             );
